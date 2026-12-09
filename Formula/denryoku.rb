@@ -12,7 +12,8 @@ class Denryoku < Formula
   depends_on macos: :sonoma
 
   def install
-    system "swift", "build", *std_swift_args, "--product", "denryoku"
+    system "swift", "build", "--disable-sandbox", "--configuration", "release",
+           "--jobs", ENV.make_jobs.to_s, "--product", "denryoku"
     bin.install ".build/release/denryoku"
   end
 
